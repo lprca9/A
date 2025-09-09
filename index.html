@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مشروع عزّام | المساعد الذكي الشامل - النسخة المتقدمة</title>
+  <meta name="description" content="عزّام: المساعد الذكي الشامل لتمكين الكوادر الصحية والإدارية ورفع كفاءة العمل في تجمع تبوك الصحي.">
+  <link rel="canonical" href="https://example.com/azzam" />
+  <meta name="theme-color" content="#005A9C" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1520" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="مشروع عزّام | المساعد الذكي الشامل">
+  <meta property="og:description" content="نقلة نوعية في الخدمات الصحية والإدارية عبر الذكاء الاصطناعي.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2300569c'/%3E%3Ctext x='32' y='39' font-size='30' text-anchor='middle' fill='white'%3E%D8%B9%3C/text%3E%3C/svg%3E" />
+  <script>(function(){try{var m=localStorage.getItem('mode');if(m==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+  <style>
+    :root{--brand:#00664F;--brand-2:#009CA6;--primary:#005A9C;--secondary:#00A9E0;--accent:#4CAF50;--success:#10B981;--warning:#F59E0B;--error:#EF4444;--text:#1f2937;--muted:#6b7280;--bg:#ffffff;--bg-soft:#f6f8f9;--card:#ffffff;--border:#e5e7eb;--shadow:0 10px 24px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.04);--shadow-lg:0 20px 40px rgba(0,0,0,.08),0 8px 16px rgba(0,0,0,.06);--radius:16px;--nav-h:70px;--container:1200px;--gradient-primary:linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);--gradient-brand:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%)}
+    .dark{--text:#e5e7eb;--muted:#bfc6ce;--bg:#0b1520;--bg-soft:#0f1b28;--card:#0f1b28;--border:#1e293b;--shadow:0 10px 24px rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.2);--shadow-lg:0 20px 40px rgba(0,0,0,.4),0 8px 16px rgba(0,0,0,.3)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Tajawal',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.85;overflow-x:hidden;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+    body.no-scroll{overflow:hidden}
+
+    .skip-link{position:absolute;inset-inline-start:10px;top:-60px;background:#fff;color:#000;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow);z-index:10000}
+    .skip-link:focus{top:10px}
+
+    .loading-screen{position:fixed;inset:0;z-index:10000;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;transition:opacity .5s ease,visibility .5s ease}
+    .loading-screen.hidden{opacity:0;visibility:hidden}
+    .loader{width:60px;height:60px;border:4px solid rgba(255,255,255,.3);border-top:4px solid #fff;border-radius:50%;animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .particles{position:fixed;inset:0;pointer-events:none;z-index:-1}
+    .particle{position:absolute;width:4px;height:4px;background:var(--secondary);border-radius:50%;opacity:.6;animation:float 6s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(0);opacity:.6}50%{transform:translateY(-20px) rotate(180deg);opacity:1}}
+
+    .scroll-progress{position:fixed;inset-inline:0;top:0;height:3px;z-index:9999;background:linear-gradient(90deg,var(--brand) 0%,var(--secondary) 50%,var(--primary) 100%);transform-origin:0 50%;transform:scaleX(0);transition:transform .1s ease}
+
+    header{position:sticky;top:0;z-index:1000;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(255,255,255,.6);border-bottom:1px solid rgba(0,0,0,.06);box-shadow:0 8px 32px rgba(0,0,0,.08)}
+    .dark header{background:rgba(15,27,40,.6);border-bottom-color:rgba(255,255,255,.06)}
+
+    .nav-wrap{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 5%;max-width:var(--container);margin:0 auto}
+    .logo{font-weight:800;font-size:24px;letter-spacing:.2px;background:var(--gradient-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    nav{display:flex;align-items:center}
+    nav a{text-decoration:none;color:var(--text);font-weight:700;margin-inline:10px;padding:10px 14px;border-radius:12px;transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+    nav a::before{content:'';position:absolute;inset:0;background:var(--gradient-primary);opacity:0;transition:opacity .3s ease;z-index:-1}
+    nav a:hover::before{opacity:.1}nav a:hover{color:var(--primary);transform:translateY(-2px)}
+    nav a.active{color:#fff;background:var(--gradient-primary);box-shadow:var(--shadow)}
+
+    .actions{display:flex;align-items:center;gap:12px}
+    .btn{appearance:none;border:1px solid var(--border);background:var(--card);color:var(--text);padding:12px 20px;border-radius:12px;font-weight:800;cursor:pointer;box-shadow:var(--shadow);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;min-height:44px}
+    .btn::before{content:'';position:absolute;inset:0;background:var(--gradient-primary);opacity:0;transition:.3s;z-index:-1}
+    .btn:hover::before{opacity:1}.btn:hover{transform:translateY(-3px) scale(1.02);color:#fff;border-color:transparent;box-shadow:var(--shadow-lg)}
+    .btn.primary{background:var(--gradient-primary);color:#fff;border:none}
+
+    .mobile-menu-btn{display:none;flex-direction:column;gap:4px;cursor:pointer}
+    .mobile-menu-btn span{width:24px;height:3px;background:var(--text);transition:.3s}
+    .mobile-menu{display:none;position:absolute;top:100%;inset-inline:0;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow-lg);border-radius:0 0 16px 16px}
+    .mobile-menu a{display:block;padding:16px 20px;border-bottom:1px solid var(--border)}
+    .mobile-menu a:last-child{border-bottom:none}
+
+    @media (max-width:768px){nav{display:none}.mobile-menu-btn{display:flex}.mobile-menu.show{display:block}}
+
+    .hero{position:relative;overflow:hidden;text-align:center;color:#fff;min-height:100dvh;background:radial-gradient(circle at 20% 80%,rgba(0,153,166,.3) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(0,90,156,.3) 0%,transparent 50%),var(--gradient-primary);padding:calc(var(--nav-h) + 80px) 20px 140px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+    .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(255,255,255,0.12)'/%3E%3Ccircle cx='80' cy='40' r='1' fill='rgba(255,255,255,0.12)'/%3E%3Ccircle cx='40' cy='80' r='1' fill='rgba(255,255,255,0.12)'/%3E%3C/svg%3E");animation:drift 20s linear infinite}
+    @keyframes drift{to{transform:translateX(100px)}}
+    .hero h1{font-size:clamp(32px,8vw,56px);font-weight:800;margin:0 0 20px;text-shadow:0 4px 20px rgba(0,0,0,.3);background:linear-gradient(45deg,#fff,rgba(255,255,255,.85));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:textShine 3s ease-in-out infinite alternate}
+    @keyframes textShine{from{opacity:.9}to{opacity:1}}
+    .hero p{font-size:clamp(16px,4vw,22px);max-width:900px;margin:0 auto 32px;opacity:.95;line-height:1.6}
+    .cta{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:18px;padding:16px 32px;border-radius:999px;background:#fff;color:var(--primary);box-shadow:0 10px 30px rgba(0,0,0,.2);text-decoration:none;transition:.3s}
+    .cta:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+
+    .hero-stats{position:absolute;bottom:40px;inset-inline:0;display:flex;justify-content:center;gap:40px;color:rgba(255,255,255,.9)}
+    .hero-stat{text-align:center;padding:16px;backdrop-filter:blur(10px);background:rgba(255,255,255,.1);border-radius:12px;border:1px solid rgba(255,255,255,.2)}
+    .hero-stat-number{font-size:24px;font-weight:800}.hero-stat-label{font-size:12px;opacity:.85}
+
+    .container{width:min(var(--container),92%);margin:auto;padding:100px 0}
+    .section-title{text-align:center;margin:0 0 64px}
+    .section-title h2{margin:0;font-size:clamp(28px,6vw,42px);font-weight:800;background:var(--gradient-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .section-title p{margin:16px auto 0;color:var(--muted);max-width:800px;font-size:18px}
+
+    .grid{display:grid;gap:28px}
+    .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    @media (max-width:1000px){.grid.cols-4{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:800px){.grid.cols-3,.grid.cols-2,.grid.cols-4{grid-template-columns:1fr}}
+
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:all .4s cubic-bezier(.4,0,.2,1)}
+    .card::before{content:'';position:absolute;top:0;inset-inline:0;height:4px;background:var(--gradient-primary);transform:scaleX(0);transition:transform .3s ease;transform-origin:right}
+    .card:hover::before{transform:scaleX(1);transform-origin:left}
+    .card:hover{transform:translateY(-8px) scale(1.02);box-shadow:var(--shadow-lg);border-color:rgba(0,90,156,.2)}
+
+    #outcomes{background:var(--bg-soft);position:relative}
+    .outcome{text-align:center;padding:32px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);position:relative;overflow:hidden;transition:.3s}
+    .outcome::before{content:'';position:absolute;inset:0;background:var(--gradient-primary);opacity:0;transition:opacity .3s ease}
+    .outcome:hover::before{opacity:.05}.outcome:hover{transform:scale(1.05)}
+    .counter{font-size:clamp(32px,8vw,52px);font-weight:800;background:var(--gradient-primary);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;position:relative;z-index:1}
+    .outcome-label{position:relative;z-index:1;font-weight:600}
+
+    .feature .icon{width:60px;height:60px;margin:0 auto 16px;background:var(--gradient-primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff}
+    .feature .title{font-weight:800;color:var(--primary);margin:0 0 12px;font-size:22px;text-align:center}
+    .feature p{margin:0;color:var(--muted);text-align:center}
+
+    #roadmap{background:var(--bg-soft);position:relative}
+    .timeline{position:relative;padding:40px 0 0}
+    .timeline::before{content:"";position:absolute;inset-inline:10% 10%;top:50px;height:6px;background:var(--gradient-primary);border-radius:999px;opacity:.8}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+    .step{position:relative;padding-top:20px}
+    .dot{width:24px;height:24px;border:4px solid var(--primary);background:var(--card);border-radius:999px;margin:auto;box-shadow:0 0 0 8px rgba(0,90,156,.1);transition:.3s}
+    .step:hover .dot{transform:scale(1.2);box-shadow:0 0 0 12px rgba(0,90,156,.2)}
+    .step h4{margin:16px 0 8px;font-size:20px;text-align:center}
+    .badge{font-size:12px;font-weight:800;color:#fff;background:var(--gradient-brand);padding:4px 12px;border-radius:999px;display:inline-block;margin-bottom:12px}
+    .step ul{text-align:right;margin:0;padding-right:20px}.step li{margin-bottom:8px;color:var(--muted)}
+
+    .tech{text-align:center}
+    .tech .icon{width:80px;height:80px;margin:0 auto 20px;background:var(--gradient-primary);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff}
+    .tech h3{margin:0 0 12px;font-size:22px;color:var(--primary);font-weight:800}
+    .tech p{color:var(--muted)}
+
+    .faq-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px;overflow:hidden}
+    .faq-question{width:100%;text-align:inherit;padding:24px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .3s ease;background:transparent;border:0}
+    .faq-question:hover{background:var(--bg-soft)}
+    .faq-answer{padding:0 24px 24px;color:var(--muted);display:none}
+    .faq-answer.show{display:block}
+    .faq-icon{transition:transform .3s ease}
+    .faq-item.active .faq-icon{transform:rotate(180deg)}
+
+    .contact-form{max-width:600px;margin:0 auto}
+    .form-group{margin-bottom:24px}
+    .form-group label{display:block;margin-bottom:8px;font-weight:700}
+    .form-group input,.form-group textarea{width:100%;padding:16px;border:1px solid var(--border);border-radius:12px;font-family:inherit;background:var(--card);color:var(--text);transition:border-color .3s ease}
+    .form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,90,156,.1)}
+
+    footer{background:linear-gradient(180deg,var(--primary) 0%,rgba(0,0,0,.8) 100%);color:#fff;text-align:center;padding:80px 20px 40px;border-top:1px solid rgba(255,255,255,.08);position:relative}
+    footer::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='20' cy='20' r='0.5' fill='rgba(255,255,255,0.1)'/%3E%3Ccircle cx='80' cy='40' r='0.5' fill='rgba(255,255,255,0.1)'/%3E%3Ccircle cx='40' cy='80' r='0.5' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E")}
+    footer .logo{color:#fff;font-size:28px;margin-bottom:16px;position:relative;z-index:1}
+    footer p{margin:12px 0;opacity:.92;position:relative;z-index:1}
+    footer .sig{margin-top:16px;font-weight:800;letter-spacing:.3px;position:relative;z-index:1}
+
+    .social-links{display:flex;justify-content:center;gap:16px;margin:32px 0}
+    .social-links a{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:.3s}
+    .social-links a:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+
+    .fade{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+    .fade.show{opacity:1;transform:translateY(0)}
+    .slide-right{opacity:0;transform:translateX(-50px);transition:all .8s ease}
+    .slide-right.show{opacity:1;transform:translateX(0)}
+    .slide-left{opacity:0;transform:translateX(50px);transition:all .8s ease}
+    .slide-left.show{opacity:1;transform:translateX(0)}
+    .scale-in{opacity:0;transform:scale(.8);transition:all .6s ease}
+    .scale-in.show{opacity:1;transform:scale(1)}
+
+    @media (max-width:768px){header{padding-top:env(safe-area-inset-top)}.hero{padding:calc(var(--nav-h) + 48px) 16px 96px}.hero-stats{position:static;margin-top:32px;flex-direction:column;gap:12px;align-items:center}.steps{grid-template-columns:1fr}.timeline::before{display:none}.container{padding:64px 0}.nav-wrap{padding:0 4%}.cta{width:100%;justify-content:center}.actions{gap:8px}}
+    @media (max-width:600px){.grid{gap:20px}.section-title p{font-size:16px}.nav-wrap{padding:0 16px}}
+    @media (max-width:480px){.hero h1{font-size:clamp(28px,9vw,36px)}.hero p{font-size:16px}.hero-stats{gap:10px}.actions{width:100%}.actions .btn{flex:1}.grid.cols-2,.grid.cols-3,.grid.cols-4{grid-template-columns:1fr}.card{padding:24px}}
+
+    @media print{.scroll-progress,header,.to-top,.particles,.loading-screen{display:none !important}body{font-size:12pt;line-height:1.4}.hero{background:none !important;color:#000 !important}.card{break-inside:avoid}}
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Project","name":"مشروع عزّام","description":"المساعد الذكي الشامل لتمكين الكوادر الصحية والإدارية في تجمع تبوك الصحي.","creator":{"@type":"Person","name":"نشمي علي البلوي"},"maintainer":{"@type":"Organization","name":"تجمع تبوك الصحي"}}</script>
+</head>
+<body>
+  <a href="#hero" class="skip-link">تجاوز إلى المحتوى</a>
+  <div class="loading-screen" id="loadingScreen" aria-hidden="true"><div class="loader" role="status" aria-label="جاري التحميل"></div></div>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+  <div class="scroll-progress" id="progress" aria-hidden="true"></div>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="logo" aria-label="عزّام">عزّام</div>
+      <nav id="nav" aria-label="التنقل الرئيسي">
+        <a href="#principles">المبادئ</a>
+        <a href="#outcomes">النتائج</a>
+        <a href="#features">المزايا</a>
+        <a href="#roadmap">خارطة الطريق</a>
+        <a href="#tech">البنية التقنية</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </nav>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="قائمة الجوال" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+      <div class="mobile-menu" id="mobileMenu" role="menu">
+        <a href="#principles">المبادئ</a>
+        <a href="#outcomes">النتائج</a>
+        <a href="#features">المزايا</a>
+        <a href="#roadmap">خارطة الطريق</a>
+        <a href="#tech">البنية التقنية</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </div>
+      <div class="actions">
+        <button class="btn" id="modeToggle" aria-label="تبديل الوضع" aria-pressed="false">🌙</button>
+        <a class="btn primary" href="#contact">تواصل معنا</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="hero" class="hero" aria-label="مقدمة عزّام">
+    <h1 class="fade">عزّام: المساعد الذكي الشامل</h1>
+    <p class="fade">نقلة نوعية في الخدمات الصحية والإدارية. نجمع بين الذكاء الاصطناعي والتصميم المبتكر لتمكين الكوادر ورفع الكفاءة في تجمع تبوك الصحي.</p>
+    <a href="#principles" class="cta fade" aria-label="الانتقال إلى المبادئ"><span>اكتشف أبعاد المشروع</span><span aria-hidden="true">→</span></a>
+    <div class="hero-stats fade" aria-label="إحصائيات مختصرة">
+      <div class="hero-stat" role="group" aria-label="دعم مستمر"><div class="hero-stat-number">24/7</div><div class="hero-stat-label">دعم مستمر</div></div>
+      <div class="hero-stat" role="group" aria-label="تسريع الاستجابة"><div class="hero-stat-number">70%</div><div class="hero-stat-label">تسريع الاستجابة</div></div>
+      <div class="hero-stat" role="group" aria-label="عدد المستفيدين"><div class="hero-stat-number">2000+</div><div class="hero-stat-label">موظف مستفيد</div></div>
+    </div>
+  </main>
+
+  <section id="principles" class="container" aria-labelledby="principles-title">
+    <div class="section-title fade"><h2 id="principles-title">المبادئ الأساسية للتنفيذ</h2><p>نجاح التحول لا يعتمد على التقنية وحدها، بل على الحوكمة والتمكين والأمان.</p></div>
+    <div class="grid cols-4" role="list">
+      <div class="card fade" role="listitem"><div class="feature"><div class="icon" aria-hidden="true">🚀</div><h3 class="title">التمكين قبل الأتمتة</h3><p>إشراك سفراء التغيير من كل إدارة لضمان مواءمة الحل مع الاحتياج الحقيقي وزيادة التبنّي.</p></div></div>
+      <div class="card fade" role="listitem"><div class="feature"><div class="icon" aria-hidden="true">🛡️</div><h3 class="title">حوكمة بيانات صارمة</h3><p>لجنة محتوى، دورات مراجعة، ومؤشرات جودة لضمان دقة ومصداقية كل إجابة.</p></div></div>
+      <div class="card fade" role="listitem"><div class="feature"><div class="icon" aria-hidden="true">⚡</div><h3 class="title">تصعيد ذكي للاستثناءات</h3><p>إن لم يجب عزّام، تُنشأ تذكرة تلقائيًا وتُوجّه للجهة المختصة مع تتبّع SLA.</p></div></div>
+      <div class="card fade" role="listitem"><div class="feature"><div class="icon" aria-hidden="true">🔒</div><h3 class="title">الأمان أولًا</h3><p>سياسة "إجابة موثوقة أو صمت"، مع مصادر معتمدة للمحتوى الطبي والتزام تام بالمعايير الوطنية.</p></div></div>
+    </div>
+  </section>
+
+  <section id="outcomes" class="container" aria-labelledby="outcomes-title">
+    <div class="section-title fade"><h2 id="outcomes-title">النتائج المتوقعة</h2><p>مؤشرات أداء مختارة لتعظيم الأثر المؤسسي ورضا الموظفين.</p></div>
+    <div class="grid cols-4" role="list">
+      <div class="outcome scale-in" role="listitem" aria-label="خفض زمن الرد"><div class="counter" data-target="70">0</div><div class="outcome-label">% خفض زمن الرد</div></div>
+      <div class="outcome scale-in" role="listitem" aria-label="رضا الموظفين"><div class="counter" data-target="90">0</div><div class="outcome-label">%+ رضا الموظفين</div></div>
+      <div class="outcome scale-in" role="listitem" aria-label="دعم فوري"><div class="counter" data-target="24">0</div><div class="outcome-label">/7 دعم فوري</div></div>
+      <div class="outcome scale-in" role="listitem" aria-label="عدد المستفيدين"><div class="counter" data-target="2000">0</div><div class="outcome-label">+ موظف مستفيد</div></div>
+    </div>
+  </section>
+
+  <section id="features" class="container" aria-labelledby="features-title">
+    <div class="section-title fade"><h2 id="features-title">مزايا عزّام</h2><p>تغطية متكاملة للجوانب الإدارية والطبية برؤية موحّدة وتجربة مُحكمة.</p></div>
+    <div class="grid cols-3" role="list">
+      <div class="card feature slide-right" role="listitem"><div class="icon" aria-hidden="true">📋</div><h3 class="title">المجال الإداري</h3><p>لوائح وزارة الصحة وأنظمة العمل، الرواتب والترقيات، حقوق العقد، تتبع الطلبات (إجازات/ترقيات/تكليف).</p></div>
+      <div class="card feature fade" role="listitem"><div class="icon" aria-hidden="true">🏥</div><h3 class="title">المجال الطبي</h3><p>قاعدة معرفة طبية موثوقة، تفسير نتائج فحوصات، دعم قرار سريري بتوصيات معتمدة، تثقيف صحي.</p></div>
+      <div class="card feature slide-left" role="listitem"><div class="icon" aria-hidden="true">✨</div><h3 class="title">تجربة استخدام احترافية</h3><p>واجهة ثنائية اللغة، بحث ذكي، قياس رضا لحظي، ولوحة تحكم للمشرفين مع مقاييس تبنّي فورية.</p></div>
+    </div>
+  </section>
+
+  <section id="roadmap" class="container" aria-labelledby="roadmap-title">
+    <div class="section-title fade"><h2 id="roadmap-title">خارطة الطريق</h2><p>من التأسيس إلى الريادة الوطنية وفق مراحل واضحة وقابلة للقياس.</p></div>
+    <div class="timeline" aria-hidden="true"></div>
+    <div class="steps">
+      <div class="card step fade"><div class="dot" aria-hidden="true"></div><div class="badge">2025 Q4</div><h4>المرحلة التحضيرية</h4><ul><li>بناء وثيقة المشروع</li><li>تشكيل فرق العمل</li><li>خطة التنفيذ التفصيلية</li><li>تحديد المتطلبات التقنية</li></ul></div>
+      <div class="card step fade"><div class="dot" aria-hidden="true"></div><div class="badge">2026 Q1</div><h4>المرحلة التجريبية</h4><ul><li>إطلاق HR تجريبي</li><li>جمع الملاحظات</li><li>تحسين الأداء</li><li>تدريب الفرق</li></ul></div>
+      <div class="card step fade"><div class="dot" aria-hidden="true"></div><div class="badge">2026 Q3</div><h4>التكامل الطبي</h4><ul><li>دمج المحتوى الطبي</li><li>إتاحة للكادر الصحي</li><li>توسيع قاعدة المعرفة</li><li>أتمتة العمليات</li></ul></div>
+      <div class="card step fade"><div class="dot" aria-hidden="true"></div><div class="badge">2027+</div><h4>التوسع والريادة</h4><ul><li>التقييم الشامل</li><li>نموذج وطني موحّد</li><li>ذكاء تنبؤي متقدم</li><li>شراكات استراتيجية</li></ul></div>
+    </div>
+  </section>
+
+  <section id="tech" class="container" aria-labelledby="tech-title">
+    <div class="section-title fade"><h2 id="tech-title">البنية التقنية</h2><p>معمارية آمنة وقابلة للتوسع، تتكامل بسلاسة مع أنظمة المستشفى.</p></div>
+    <div class="grid cols-3">
+      <div class="card tech fade"><div class="icon" aria-hidden="true">🤖</div><h3>نماذج لغوية متقدمة</h3><p>طبقة خصوصية محلية للسياق السعودي، مع فلترة سياسات وإسناد للمصادر عند الحاجة.</p></div>
+      <div class="card tech fade"><div class="icon" aria-hidden="true">🔗</div><h3>واجهات برمجة متقدمة</h3><p>تكامل مع أنظمة الموارد البشرية والأنظمة الطبية، وموصلات لتذاكر الدعم وإدارة المعرفة.</p></div>
+      <div class="card tech fade"><div class="icon" aria-hidden="true">🛡️</div><h3>الأمان والامتثال</h3><p>تشفير شامل، ضوابط وصول دقيقة، وتوافق مع معايير حماية البيانات الصحية الوطنية.</p></div>
+    </div>
+  </section>
+
+  <section id="faq" class="container" aria-labelledby="faq-title">
+    <div class="section-title fade"><h2 id="faq-title">الأسئلة الشائعة</h2><p>إجابات شاملة لأكثر الاستفسارات حول مشروع عزّام.</p></div>
+    <div class="faq-container fade" role="list">
+      <div class="faq-item" role="listitem"><button class="faq-question" aria-expanded="false"><span>كيف يضمن عزّام دقة المعلومات الطبية؟</span><span class="faq-icon" aria-hidden="true">▼</span></button><div class="faq-answer" hidden>يعتمد عزّام على مصادر معتمدة من وزارة الصحة والجمعيات الطبية العالمية، مع مراجعة دورية من لجنة طبية متخصصة لضمان دقة وحداثة المعلومات.</div></div>
+      <div class="faq-item" role="listitem"><button class="faq-question" aria-expanded="false"><span>هل يمكن لعزّام التعامل مع الاستفسارات المعقدة؟</span><span class="faq-icon" aria-hidden="true">▼</span></button><div class="faq-answer" hidden>نعم، عزّام مصمم للتعامل مع الاستفسارات البسيطة والمعقدة. وفي حالة عدم توفر إجابة شافية، يقوم النظام بتوجيه الاستفسار للخبير المختص.</div></div>
+      <div class="faq-item" role="listitem"><button class="faq-question" aria-expanded="false"><span>ما مدى أمان البيانات في النظام؟</span><span class="faq-icon" aria-hidden="true">▼</span></button><div class="faq-answer" hidden>نطبق أعلى معايير الأمان مع التشفير الشامل وضوابط الوصول المتقدمة. جميع البيانات محمية وفقاً لمعايير وزارة الصحة السعودية.</div></div>
+      <div class="faq-item" role="listitem"><button class="faq-question" aria-expanded="false"><span>متى سيكون عزّام متاحاً لجميع الموظفين؟</span><span class="faq-icon" aria-hidden="true">▼</span></button><div class="faq-answer" hidden>سيتم إطلاق النسخة التجريبية في Q1 2026، مع التوسع التدريجي ليشمل جميع الموظفين بحلول Q3 2026.</div></div>
+    </div>
+  </section>
+
+  <section id="contact" class="container" aria-labelledby="contact-title">
+    <div class="section-title fade"><h2 id="contact-title">تواصل معنا</h2><p>لديك استفسار أو اقتراح؟ نحن هنا للمساعدة.</p></div>
+    <div class="contact-form fade">
+      <form id="contactForm" novalidate>
+        <div class="form-group"><label for="name">الاسم</label><input type="text" id="name" name="name" required autocomplete="name" /></div>
+        <div class="form-group"><label for="email">البريد الإلكتروني</label><input type="email" id="email" name="email" required autocomplete="email" inputmode="email" /></div>
+        <div class="form-group"><label for="department">القسم</label><input type="text" id="department" name="department" autocomplete="organization-title" /></div>
+        <div class="form-group"><label for="message">الرسالة</label><textarea id="message" name="message" rows="5" required></textarea></div>
+        <button type="submit" class="btn primary" style="width:100%">إرسال الرسالة</button>
+      </form>
+    </div>
+  </section>
+
+  <footer aria-label="تذييل">
+    <div class="logo">عزّام</div>
+    <p>مشروع استراتيجي طموح © 2025 | إحدى مبادرات التحول الرقمي في تجمع تبوك الصحي</p>
+    <p>بالشراكة مع وزارة الصحة وشركة الصحة القابضة</p>
+    <div class="social-links" aria-label="روابط التواصل">
+      <a href="#" aria-label="تويتر" rel="noopener">🐦</a>
+      <a href="#" aria-label="لينكد إن" rel="noopener">💼</a>
+      <a href="#" aria-label="يوتيوب" rel="noopener">📺</a>
+      <a href="#" aria-label="واتساب" rel="noopener">💬</a>
+    </div>
+    <p class="sig">إعداد وتطوير: نشمي علي البلوي</p>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="العودة إلى أعلى الصفحة" title="العودة لأعلى">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    window.addEventListener('load',()=>{const s=document.getElementById('loadingScreen');setTimeout(()=>{s.classList.add('hidden');setTimeout(()=>s.remove(),500)},600)});
+    (function(){const wrap=document.getElementById('particles');const n=15;for(let i=0;i<n;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';p.style.animationDelay=(Math.random()*6)+'s';p.style.animationDuration=(3+Math.random()*6)+'s';wrap.appendChild(p)}})();
+
+    const root=document.documentElement;const modeToggle=document.getElementById('modeToggle');
+    function setThemeMeta(){const color=root.classList.contains('dark')?'#0b1520':'#005A9C';const metas=document.querySelectorAll('meta[name="theme-color"]');metas.forEach(m=>{if(m.media.includes('dark')&&root.classList.contains('dark'))m.content='#0b1520';if(m.media.includes('light')&&!root.classList.contains('dark'))m.content='#005A9C'});let fallback=document.querySelector('meta[name="theme-color"]:not([media])');if(!fallback){fallback=document.createElement('meta');fallback.setAttribute('name','theme-color');document.head.appendChild(fallback)}fallback.setAttribute('content',color)}
+    if(localStorage.getItem('mode')==='dark'){root.classList.add('dark');modeToggle.textContent='☀️';modeToggle.setAttribute('aria-pressed','true');setThemeMeta()}
+    modeToggle.addEventListener('click',()=>{root.classList.toggle('dark');const d=root.classList.contains('dark');localStorage.setItem('mode',d?'dark':'light');modeToggle.textContent=d?'☀️':'🌙';modeToggle.setAttribute('aria-pressed',d?'true':'false');setThemeMeta();showToast(d?'تم تفعيل الوضع الداكن':'تم تفعيل الوضع الفاتح')});
+
+    const mobileMenuBtn=document.getElementById('mobileMenuBtn');
+    const mobileMenu=document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click',()=>{const open=mobileMenu.classList.toggle('show');mobileMenuBtn.setAttribute('aria-expanded',open?'true':'false');document.body.classList.toggle('no-scroll',open);if(open) mobileMenu.querySelector('a')?.focus()});
+    document.addEventListener('click',e=>{if(!mobileMenuBtn.contains(e.target)&&!mobileMenu.contains(e.target)){mobileMenu.classList.remove('show');mobileMenuBtn.setAttribute('aria-expanded','false');document.body.classList.remove('no-scroll')}});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){mobileMenu.classList.remove('show');mobileMenuBtn.setAttribute('aria-expanded','false');document.body.classList.remove('no-scroll')}});
+
+    const revealObserver=new IntersectionObserver((entries,obs)=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('show');obs.unobserve(en.target)}})},{threshold:.12,rootMargin:'0px 0px -50px 0px'});
+    document.querySelectorAll('.fade,.slide-right,.slide-left,.scale-in').forEach(el=>revealObserver.observe(el));
+
+    const counters=document.querySelectorAll('.counter');let counted=false;const counterObs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting&&!counted){counted=true;counters.forEach(c=>animateCounter(c,+c.dataset.target));counterObs.disconnect()}})},{threshold:.3});counterObs.observe(document.getElementById('outcomes'));
+    function animateCounter(node,target){const duration=2000,step=16,steps=duration/step;const inc=target/steps;let cur=0;const t=setInterval(()=>{cur+=inc;if(cur<target)node.textContent=Math.ceil(cur);else{node.textContent=target;clearInterval(t)}},step)}
+
+    const progress=document.getElementById('progress');const toTop=document.getElementById('toTop');
+    function onScroll(){const scrolled=window.pageYOffset;const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.transform=`scaleX(${max>0?(scrolled/max):0})`;toTop.classList.toggle('show',scrolled>500)}
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+    toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    const sections=['principles','outcomes','features','roadmap','tech','faq'];
+    const navLinks=document.querySelectorAll('#nav a,#mobileMenu a');
+    const spyObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const id=entry.target.id;navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+id))}})},{rootMargin:'-20% 0px -70% 0px',threshold:.1});
+    sections.forEach(id=>{const el=document.getElementById(id);if(el)spyObserver.observe(el)});
+
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const hash=a.getAttribute('href');const target=document.querySelector(hash);if(!target)return;e.preventDefault();const y=target.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo({top:y,behavior:'smooth'});mobileMenu.classList.remove('show');mobileMenuBtn.setAttribute('aria-expanded','false');document.body.classList.remove('no-scroll');target.setAttribute('tabindex','-1');target.focus({preventScroll:true})})});
+
+    const contactForm=document.getElementById('contactForm');
+    contactForm.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(contactForm));console.log('Form submitted:',data);showToast('تم إرسال رسالتك بنجاح! سنتواصل معك قريباً','success');contactForm.reset()});
+
+    if('IntersectionObserver' in window){const imgObs=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){const img=en.target;img.src=img.dataset.src;img.classList.remove('lazy');imgObs.unobserve(img)}})});document.querySelectorAll('img[data-src]').forEach(img=>imgObs.observe(img))}
+
+    function showToast(msg,type='success'){const toast=document.getElementById('toast');toast.textContent=msg;toast.style.background=(type==='error')?'var(--error)':(type==='warning'?'var(--warning)':'var(--success)');toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3000)}
+    function trackEvent(c,a,l){console.log(`Track: ${c} - ${a} - ${l}`)}
+    document.querySelectorAll('.btn,.cta').forEach(b=>b.addEventListener('click',()=>trackEvent('Button','Click',b.textContent.trim())));
+
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.style.setProperty('--animation-duration','0s');document.documentElement.style.setProperty('--transition-duration','0s')}
+
+    console.log('🚀 عزّام — النسخة المتقدمة (مُحسّنة للجوال) جاهزة.');
+  </script>
+</body>
+</html>
